@@ -1,69 +1,81 @@
 package stepdefinitions;
 
 import io.cucumber.java.en.And;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.WebDriver;
+import pages.CoursePage;
+import utils.RouteConstants;
+import utils.TestConfig;
+
+import static org.junit.Assert.assertTrue;
 
 public class CourseRegistrationSteps {
 
-    @Given("I am logged in as a registered Pelajar")
-    public void i_am_logged_in_as_a_registered_pelajar() {
+    private WebDriver driver;
+    private CoursePage coursePage;
+
+    public CourseRegistrationSteps() {
+        this.driver = Hooks.getDriver();
+        this.coursePage = new CoursePage(driver);
     }
 
-    @Given("I am logged in as an unregistered Pelajar")
-    public void i_am_logged_in_as_an_unregistered_pelajar() {
+    @And("User is not yet enrolled in the target course")
+    public void user_is_not_yet_enrolled_in_the_target_course() {
+        // Precondition: the test account must not be enrolled in the target course
     }
 
-    @When("I navigate to the course list")
-    public void i_navigate_to_the_course_list() {
+    @And("User has navigated to the course overview page and clicked the {string} button")
+    public void user_navigated_to_course_overview_and_clicked_daftar(String buttonLabel) {
+        driver.get(RouteConstants.COURSE_OVERVIEW_URL);
+        coursePage.clickDaftarButton();
     }
 
-    @When("I navigate to the course registration form")
-    public void i_navigate_to_the_course_registration_form() {
+    @When("User leaves the enrollment code input field empty")
+    public void user_leaves_enrollment_code_empty() {
+        coursePage.enterRegistrationCode("");
     }
 
-    @And("I click the {string} button for an enrolled course")
-    public void i_click_the_button_for_an_enrolled_course(String buttonLabel) {
+    @When("User enters an invalid enrollment code in the input field")
+    public void user_enters_invalid_enrollment_code() {
+        coursePage.enterRegistrationCode(TestConfig.INVALID_ENROLLMENT_CODE);
     }
 
-    @And("I submit the form without entering any code")
-    public void i_submit_the_form_without_entering_any_code() {
+    @When("User enters a valid enrollment code in the input field")
+    public void user_enters_valid_enrollment_code() {
+        coursePage.enterRegistrationCode(TestConfig.VALID_ENROLLMENT_CODE);
     }
 
-    @And("I enter an invalid registration code")
-    public void i_enter_an_invalid_registration_code() {
+    @And("User clicks the submit button")
+    public void user_clicks_submit_button() {
+        coursePage.clickSubmit();
     }
 
-    @And("I enter a valid registration code for a course without materials")
-    public void i_enter_a_valid_registration_code_for_a_course_without_materials() {
+    @Then("Enrollment is not processed")
+    public void enrollment_is_not_processed() {
+        // Validated by error message assertion in the next step
     }
 
-    @And("I enter a valid registration code for a course with materials")
-    public void i_enter_a_valid_registration_code_for_a_course_with_materials() {
+    @And("A validation error message is displayed informing that the enrollment code field cannot be empty")
+    public void validation_error_code_field_cannot_be_empty() {
+        String msg = coursePage.getErrorMessage();
+        assertTrue("Error message not displayed for empty code", msg != null && !msg.isEmpty());
     }
 
-    @And("I submit the form")
-    public void i_submit_the_form() {
+    @And("An error message is displayed informing that the enrollment code is invalid")
+    public void error_message_code_is_invalid() {
+        String msg = coursePage.getErrorMessage();
+        assertTrue("Error message not displayed for invalid code", msg != null && !msg.isEmpty());
     }
 
-    @Then("I should be taken to the course learning page")
-    public void i_should_be_taken_to_the_course_learning_page() {
+    @Then("Enrollment is processed")
+    public void enrollment_is_processed() {
+        // Validated by success message assertion
     }
 
-    @Then("I should see a validation error message")
-    public void i_should_see_a_validation_error_message() {
-    }
-
-    @Then("I should see an error message indicating the code is invalid")
-    public void i_should_see_an_error_message_indicating_the_code_is_invalid() {
-    }
-
-    @Then("I should see a message indicating the course has no materials yet")
-    public void i_should_see_a_message_indicating_the_course_has_no_materials_yet() {
-    }
-
-    @Then("I should be successfully enrolled and redirected to the course page")
-    public void i_should_be_successfully_enrolled_and_redirected_to_the_course_page() {
+    @And("A valid success message of a successful enrollment is displayed")
+    public void success_message_for_enrollment_displayed() {
+        String msg = coursePage.getSuccessMessage();
+        assertTrue("Success message not displayed", msg != null && !msg.isEmpty());
     }
 }

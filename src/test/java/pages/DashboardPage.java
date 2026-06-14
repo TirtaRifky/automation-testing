@@ -9,11 +9,12 @@ public class DashboardPage {
 
     private WebDriver driver;
 
+    // TODO: Ganti "" dengan locator dari inspeksi web
     @FindBy(id = "")
-    private WebElement dashboardTitle;
+    private WebElement accountDropdown;
 
     @FindBy(id = "")
-    private WebElement logoutButton;
+    private WebElement keluarOption;
 
     @FindBy(id = "")
     private WebElement navigationBar;
@@ -24,13 +25,18 @@ public class DashboardPage {
     }
 
     public boolean isDashboardDisplayed() {
-        return false;
+        return navigationBar.isDisplayed();
     }
 
-    public void clickLogout() {
+    public void openAccountDropdown() {
+        accountDropdown.click();
+    }
+
+    public void clickKeluar() {
+        keluarOption.click();
     }
 
     public boolean isNavigationBarDisplayed() {
-        return false;
+        return navigationBar.isDisplayed();
     }
 }

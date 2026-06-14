@@ -2,7 +2,9 @@ package runners;
 
 import io.cucumber.junit.Cucumber;
 import io.cucumber.junit.CucumberOptions;
+import org.junit.AfterClass;
 import org.junit.runner.RunWith;
+import utils.ReportGenerator;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
@@ -16,4 +18,9 @@ import org.junit.runner.RunWith;
         monochrome = true
 )
 public class TestRunner {
+
+    @AfterClass
+    public static void generateReport() {
+        ReportGenerator.generatePDFReport();
+    }
 }

@@ -4,34 +4,70 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.WebDriver;
+import pages.DashboardPage;
+import pages.LoginPage;
+import utils.TestConfig;
+
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 public class LoginSteps {
 
-    @Given("I am on the JTKLearn login page")
-    public void i_am_on_the_jtklearn_login_page() {
+    private WebDriver driver;
+    private LoginPage loginPage;
+    private DashboardPage dashboardPage;
+
+    public LoginSteps() {
+        this.driver = Hooks.getDriver();
+        this.loginPage = new LoginPage(driver);
+        this.dashboardPage = new DashboardPage(driver);
     }
 
-    @When("I enter valid {word} username and password")
-    public void i_enter_valid_user_username_and_password(String role) {
+    @Given("User has navigated to the JTK Learn login page")
+    public void user_has_navigated_to_the_login_page() {
+        loginPage.navigateTo();
     }
 
-    @When("I enter invalid {word} username or password")
-    public void i_enter_invalid_user_username_or_password(String role) {
+    @When("User enters valid username and password")
+    public void user_enters_valid_username_and_password() {
+        loginPage.enterUsername(TestConfig.STUDENT_EMAIL);
+        loginPage.enterPassword(TestConfig.STUDENT_PASSWORD);
     }
 
-    @And("I click the login button")
-    public void i_click_the_login_button() {
+    @When("User leaves the username field empty")
+    public void user_leaves_the_username_field_empty() {
+        loginPage.enterUsername("");
     }
 
-    @Then("I should be redirected to the {word} dashboard")
-    public void i_should_be_redirected_to_the_dashboard(String role) {
+    @And("User enters a password")
+    public void user_enters_a_password() {
+        loginPage.enterPassword(TestConfig.STUDENT_PASSWORD);
     }
 
-    @Then("I should see an error message indicating login failure")
-    public void i_should_see_an_error_message_indicating_login_failure() {
+    @And("User clicks the login button")
+    public void user_clicks_the_login_button() {
+        loginPage.clickLogin();
     }
 
-    @And("the navigation bar should display correctly")
-    public void the_navigation_bar_should_display_correctly() {
+    @Then("User is navigated to the Pelajar dashboard page")
+    public void user_is_navigated_to_the_pelajar_dashboard_page() {
+        assertTrue("Dashboard not displayed", dashboardPage.isDashboardDisplayed());
+    }
+
+    @And("User can see the navigation bar for Pelajar role")
+    public void user_can_see_the_navigation_bar_for_pelajar_role() {
+        assertTrue("Navigation bar not displayed", dashboardPage.isNavigationBarDisplayed());
+    }
+
+    @Then("Login is unsuccessful")
+    public void login_is_unsuccessful() {
+        assertNotNull("No error message displayed", loginPage.getErrorMessage());
+    }
+
+    @And("A validation error message is displayed informing that the username field cannot be empty")
+    public void a_validation_error_is_displayed_username_cannot_be_empty() {
+        assertTrue("Error message does not mention username",
+                loginPage.getErrorMessage().toLowerCase().contains("username"));
     }
 }

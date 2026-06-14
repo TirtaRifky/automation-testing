@@ -9,17 +9,15 @@ public class CoursePage {
 
     private WebDriver driver;
 
+    // TODO: Ganti "" dengan locator dari inspeksi web
     @FindBy(id = "")
-    private WebElement courseList;
-
-    @FindBy(id = "")
-    private WebElement lanjutkanKursusButton;
+    private WebElement daftarButton;
 
     @FindBy(id = "")
     private WebElement registrationCodeField;
 
     @FindBy(id = "")
-    private WebElement submitRegistrationButton;
+    private WebElement submitButton;
 
     @FindBy(id = "")
     private WebElement successMessage;
@@ -32,23 +30,23 @@ public class CoursePage {
         PageFactory.initElements(driver, this);
     }
 
-    public void navigateToCourseList() {
-    }
-
-    public void clickLanjutkanKursus() {
+    public void clickDaftarButton() {
+        daftarButton.click();
     }
 
     public void enterRegistrationCode(String code) {
+        registrationCodeField.sendKeys(code);
     }
 
-    public void submitRegistration() {
+    public void clickSubmit() {
+        submitButton.click();
     }
 
     public String getSuccessMessage() {
-        return null;
+        return successMessage.getText();
     }
 
     public String getErrorMessage() {
-        return null;
+        return errorMessage.getText();
     }
 }
