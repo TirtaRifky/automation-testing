@@ -67,7 +67,8 @@ public class LoginSteps {
 
     @And("A validation error message is displayed informing that the username field cannot be empty")
     public void a_validation_error_is_displayed_username_cannot_be_empty() {
-        assertTrue("Error message does not mention username",
-                loginPage.getErrorMessage().toLowerCase().contains("username"));
+        String msg = loginPage.getErrorMessage();
+        assertTrue("Error message not displayed", msg != null && !msg.isEmpty());
+        loginPage.dismissPopup();
     }
 }

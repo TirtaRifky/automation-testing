@@ -25,10 +25,14 @@ public class CourseRegistrationSteps {
         // Precondition: the test account must not be enrolled in the target course
     }
 
-    @And("User has navigated to the course overview page and clicked the {string} button")
-    public void user_navigated_to_course_overview_and_clicked_daftar(String buttonLabel) {
-        driver.get(RouteConstants.COURSE_OVERVIEW_URL);
-        coursePage.clickDaftarButton();
+    @And("User has navigated to the course page")
+    public void user_has_navigated_to_the_course_page() {
+        driver.get(RouteConstants.COURSE_URL);
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     @When("User leaves the enrollment code input field empty")
@@ -46,9 +50,10 @@ public class CourseRegistrationSteps {
         coursePage.enterRegistrationCode(TestConfig.VALID_ENROLLMENT_CODE);
     }
 
-    @And("User clicks the submit button")
-    public void user_clicks_submit_button() {
-        coursePage.clickSubmit();
+    @And("User clicks the Daftar button")
+    public void user_clicks_the_daftar_button() {
+        coursePage.clickDaftarButton();
+        coursePage.waitForPopup();
     }
 
     @Then("Enrollment is not processed")
@@ -58,14 +63,16 @@ public class CourseRegistrationSteps {
 
     @And("A validation error message is displayed informing that the enrollment code field cannot be empty")
     public void validation_error_code_field_cannot_be_empty() {
-        String msg = coursePage.getErrorMessage();
+        String msg = coursePage.getPopupMessage();
         assertTrue("Error message not displayed for empty code", msg != null && !msg.isEmpty());
+        coursePage.dismissPopup();
     }
 
     @And("An error message is displayed informing that the enrollment code is invalid")
     public void error_message_code_is_invalid() {
-        String msg = coursePage.getErrorMessage();
+        String msg = coursePage.getPopupMessage();
         assertTrue("Error message not displayed for invalid code", msg != null && !msg.isEmpty());
+        coursePage.dismissPopup();
     }
 
     @Then("Enrollment is processed")
@@ -75,7 +82,8 @@ public class CourseRegistrationSteps {
 
     @And("A valid success message of a successful enrollment is displayed")
     public void success_message_for_enrollment_displayed() {
-        String msg = coursePage.getSuccessMessage();
+        String msg = coursePage.getPopupMessage();
         assertTrue("Success message not displayed", msg != null && !msg.isEmpty());
+        coursePage.dismissPopup();
     }
 }
